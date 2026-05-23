@@ -49,6 +49,16 @@ fi
 
 cd ${INPUT_DIRECTORY}
 
+if ! git symbolic-ref --quiet HEAD > /dev/null 2>&1; then
+    echo "Warning: The repository is in a detached HEAD state.";
+    echo "This happens when actions/checkout checks out a tag, a commit SHA, or a";
+    echo "pull-request merge commit rather than a real branch.";
+    echo "To resolve this, check out a branch explicitly in your actions/checkout step,";
+    echo "for example: 'ref: \${{ github.head_ref }}' or 'ref: main'.";
+    echo "Alternatively, if you know the target branch, you can set this action's";
+    echo "'branch' input parameter (e.g. branch: main) to push to a specific branch.";
+fi
+
 if [ "${INPUT_PULL}" != "false" ]; then
   if ! git symbolic-ref --quiet HEAD > /dev/null 2>&1; then
     echo "Error: 'pull' is enabled but the repository is in detached HEAD state."
